@@ -24,11 +24,11 @@
 <script>
 var TARGET = "https://script.google.com/a/~/macros/s/AKfycbzAie4teAyZQhUBT0MkbFr8wfhC7T44nZFG55R-aQtAhuS-jXl-1pLvvOr_U4LnJvpn9w/exec";
 var COURSE = "lifecoaching";
-var direct = /[?&]open=direct(&|$)/.test(location.search);
+var frame = /[?&]open=frame(&|$)/.test(location.search);
 var p = new URLSearchParams(location.search); p.delete('open'); p.set('c', COURSE);
 var url = TARGET + '?' + p.toString() + location.hash;
 document.getElementById('go').href = url;
-if (direct) { location.replace(url); } else {
+if (!frame) { location.replace(url); } else {
   var f = document.createElement('iframe'); f.id = 'app'; f.src = url; f.title = 'नोंदणी';
   f.setAttribute('allow', 'clipboard-write; web-share; fullscreen; autoplay; encrypted-media; picture-in-picture'); f.setAttribute('allowfullscreen', '');
   document.body.appendChild(f);
